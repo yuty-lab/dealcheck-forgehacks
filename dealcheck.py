@@ -156,7 +156,7 @@ def make_handler(claims):
                         f"Tested {r['tested_on']}</small></p>") if r["tool"] else ""
                 card = (f'<div class="card {r["verdict"]}"><h2>{r["label"]}</h2>'
                         f"<p>{r['blurb']}</p>{meta}<p>{r['evidence']}</p>{flags}</div>")
-            body = PAGE.format(q=q.replace('"', "&quot;"), card=card).encode()
+            body = PAGE.replace("{q}", q.replace('"', "&quot;")).replace("{card}", card).encode()
             self.send_response(200)
             self.send_header("Content-Type", "text/html; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
